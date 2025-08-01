@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Guess My Gender</title>
+  <style>
+    body { font-family: sans-serif; text-align: center; margin-top: 50px; }
+    #result { margin-top: 20px; font-size: 24px; }
+  </style>
+</head>
+<body>
+  <h1>🕵️‍♂️ Guess My Gender</h1>
+  <input type="file" id="imageInput" accept="image/*" />
+  <button onclick="uploadImage()">Upload & Predict</button>
+  <div id="result"></div>
+
+  <script>
+    async function uploadImage() {
+      const input = document.getElementById('imageInput');
+      if (!input.files[0]) return alert('Please select an image.');
+
+      const formData = new FormData();
+      formData.append('image', input.files[0]);
+
+      const res = await fetch('/upload', {
+        method: 'POST',
+        body: formData,
+      });
+      const data = await res.json();
+      document.getElementById('result').innerText = data.result || data.error;
+    }
+  </script>
+</body>
+</html>
+
+
